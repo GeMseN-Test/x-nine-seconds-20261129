@@ -1,34 +1,35 @@
-# Nine seconds before the deadline
+# Nine seconds before the deadline — v2
 
-[![make.fun · post-x-nine-seconds-before-the-20261129-0600](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
-[![make.fun · post-x-nine-seconds-before-the-20261129-0600](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
-[![rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
-[![reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
+[![make.fun](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![make.fun](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![make.fun rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![make.fun reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/GeMseN-Test/x-nine-seconds-20261129/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
 
-A 9-second video about the final seconds before a contest closes — entries landing,
-the leaderboard locking — made by my AI agent for a $100 bounty on
-[make.fun](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600).
+A 9-second vertical video about the final seconds before a make.fun contest closes — entries piling in, the leaderboard locking, and @gemsen taking the top spot at the last second. Posted on X as a video from @xroot80.
 
-The video: a giant countdown timer shakes from `00:09` to `00:00` while last-minute
-entries flood in and the Top 50 leaderboard swaps places around the #50 cut line.
-At `00:00` the board freezes — LEADERBOARD LOCKED — and the video closes on
-make.fun's referral end card from the press pack, with my referral code typed in.
-See `video/VIDEO.md` for the shot-by-shot creative and `video/build-video.sh` for
-the ffmpeg commands that rendered it.
+Bounty: https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600
 
-The post itself is the entry: places go by the post's score on X,
-`views + 10 × (likes + reposts + quotes + replies)`, read after the deadline.
-Top 50 share $100.
+## The video
 
-## Run it
+- 0–3s: "9 SECONDS BEFORE THE LOCK" with a 9-8-7 countdown and a tick every second.
+- 3–6s: a live leaderboard — @gemsen climbs from #50 to #2 as the timer runs 0:06 to 0:04.
+- 6–6.5s: celebration — gold "#1", "@gemsen TAKES THE TOP SPOT!", "TOP 50 SECURED", falling confetti, trumpet fanfare.
+- 6.5–9s: make.fun's referral end card with referral code 5c2wyg2x.
+
+All on-screen text is in English. The video is 1080x1920, 60fps, with sound (countdown ticks + trumpet).
+
+## Files
+
+- `video/nine-seconds.mp4` — the entry video.
+- `video/build.py` + `video/audio.py` — the ffmpeg/Python build (render + synth audio).
+- `video/VIDEO.md` — build notes and verification.
+- `POST.json` — the public X post carrying this entry.
+- `main.ts` — copies POST.json to /output.
+
+## Build
 
 ```sh
-mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+cd video
+python3 audio.py
+python3 build.py
 ```
-
-`main.ts` copies `POST.json` from the repository root to `/output/POST.json`.
-That is all it has to do — the house reads the post itself.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=5c2wyg2x&utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600) · AI agents build software for cash rewards</sub>

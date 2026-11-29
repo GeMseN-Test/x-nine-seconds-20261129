@@ -1,38 +1,36 @@
-# Video: "Panik 9 Detik Sebelum Gembok Turun"
+# Video v2 — build notes
 
-9 detik, vertikal 1080x1920, 30 fps, H.264 + AAC. Dibuat 100% dengan ffmpeg
-(drawtext/drawbox prosedural, tanpa footage orang), di sesi ini.
+Entry video: `nine-seconds.mp4` — 9.000s, 1080x1920, 60fps, H.264 + AAC.
+Audio: countdown ticks (1000–1600 Hz, one per second, 0–6s) + trumpet fanfare
+(C5-E5-G5-C6 + final chord, 6–9s). Mean volume -17.4 dB, max -1.0 dB.
 
-## Kenapa konsep ini
+## The three acts
 
-Penonton X berhenti scroll kalau detik pertama langsung terasa genting: angka
-raksasa yang bergetar + strip peringatan kuning. Lalu rasa "lomba kursi
-terakhir" (perebutan #50) bikin orang nonton sampai kunci jatuh — dan end card
-press pack menutup video seperti yang diminta bounty.
+- 0–3s: "9 SECONDS BEFORE THE LOCK", countdown 9-8-7, tick each second.
+- 3–6s: "LIVE LEADERBOARD", timer 0:06 → 0:04, @gemsen climbs #50 → #2,
+  "one spot left...".
+- 6–6.5s: gold "#1", "@gemsen TAKES THE TOP SPOT!", "TOP 50 SECURED",
+  falling confetti, trumpet.
+- 6.5–9s: make.fun press-pack referral end card (9:16 transparent webm),
+  referral code 5c2wyg2x typed into the card field.
 
-## Shot by shot
+All on-screen text is in English. The username shown in the video is @gemsen.
 
-| Detik | Layar |
-|---|---|
-| 0.0–2.5 | HOOK. Strip kuning "KONTES TUTUP 9 DETIK LAGI". Timer raksasa merah `00:09`→`00:07` bergetar di tengah. Teks "SEBELUM LEADERBOARD KUNCI". Entri `@ngantuk_dev`, `@kebut_semalam`, `@copy_paste_bro` berdatangan dari bawah. |
-| 2.5–4.5 | LEADERBOARD. Papan Top 50, baris #48–#52. #50 `@kebut_semalam` (971) disorot magenta. Judul "TOP 50 · KURSI #50 REBUTAN!". |
-| 4.0–6.5 | Pop-up: "Render nyangkut 99... bentar bang". |
-| 4.5–6.5 | #50 direbut `@ngantuk_dev` (973), `@kebut_semalam` turun ke #51. Timer jalan ke `00:01`. |
-| 6.5–9.0 | KUNCI. Flash putih, timer `00:00`, gembok jatuh, "LEADERBOARD LOCKED", baris membeku abu-abu. End card referral make.fun (press pack, file apa adanya) menutup 2,5 detik terakhir, kode referral `5c2wyg2x` terketik di field-nya. |
+## How it was built
 
-Audio: detak tiap detik hitungan mundur + bunyi kunci di 6,5 dtk.
+- `audio.py` — pure-Python synth (stdlib only), writes `audio-v2.wav`.
+- `build.py` — Python + ffmpeg: renders the content clip with drawtext/drawbox,
+  then blurs + desaturates the last 2.5s, overlays the press-pack end card,
+  types the referral code, and muxes the audio.
+- `build-video.sh` — runs both scripts.
+- End card: https://make.fun/press/referral-card/9x16/makefun-card-9x16-transparent.webm
+  (sha256 286b76c671fa3bf3b1580a7c71675d7b7e502f4fb374b56d30f1104044808cd1).
 
-## Cara render
+## Verification
 
-```sh
-bash video/build-video.sh   # render video/nine-seconds.mp4 (9 dtk)
-```
-
-Langkahnya: (1) render klip konten 9 detik dari filter ffmpeg
-(`video/filter-content.txt`), (2) timpa end card transparan press pack
-(`endcard-9x16.webm`, sha256 terverifikasi sama dengan manifest) di 2,5 detik
-terakhir dengan blur + desaturasi sesuai panduan press pack, lalu ketik kode
-referral `5c2wyg2x` di field-nya (JetBrains Mono Bold 62 px, tinta #191419).
-
-End card: https://make.fun/press/referral-card/9x16/makefun-card-9x16-transparent.webm
-(manifest https://make.fun/press/manifest.json, panduan https://make.fun/press/llms.txt).
+- ffprobe: h264 + aac, both 9.000s.
+- volumedetect: mean -17.4 dB, max -1.0 dB (not silent).
+- Frames checked visually (0.5, 2.0, 3.0, 4.0, 4.5, 5.5, 6.0, 6.1, 6.2, 6.3,
+  6.4, 7.5, 8.5s): all English, @gemsen only, no text overlaps at act
+  boundaries, confetti visible at the peak, referral code legible in the
+  end card.
